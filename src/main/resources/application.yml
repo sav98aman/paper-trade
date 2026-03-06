@@ -1,0 +1,39 @@
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/paper_trading?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=Asia/Kolkata&allowPublicKeyRetrieval=true
+    username: root
+    password: password
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+  thymeleaf:
+    cache: false
+    prefix: classpath:/templates/
+    suffix: .html
+
+paper-trading:
+  feeder:
+    enabled: true
+    tick-interval-ms: 1500
+    volatility-equity: 0.002
+    volatility-futures: 0.004
+    volatility-options: 0.015
+  margin:
+    mis-multiplier: 5.0
+    nrml-futures-pct: 0.15
+    options-sell-margin-pct: 0.20
+  account:
+    default-balance: 1000000
+
+server:
+  port: 8080
+
+logging:
+  level:
+    com.papertrade: INFO
